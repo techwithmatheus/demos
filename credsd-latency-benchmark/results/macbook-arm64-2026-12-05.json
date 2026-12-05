@@ -1,0 +1,94 @@
+{
+  "env": {
+    "aws_cli": "aws-cli/2.43.3 Python/3.14.10 Darwin/25.6.0 update-exe/arm64",
+    "python": "3.13.15",
+    "machine": "arm64",
+    "os": "Darwin 25.6.0",
+    "creds": "creds 0.3.0"
+  },
+  "results": [
+    {
+      "scenario": "cli-env",
+      "n": 50,
+      "median_ms": 246.18,
+      "p95_ms": 277.12,
+      "min_ms": 234.85,
+      "max_ms": 2287.22
+    },
+    {
+      "scenario": "cli-process",
+      "n": 50,
+      "median_ms": 253.85,
+      "p95_ms": 270.02,
+      "min_ms": 244.42,
+      "max_ms": 297.97
+    },
+    {
+      "scenario": "creds-first-call",
+      "n": 1,
+      "median_ms": 25.5,
+      "note": "includes a refresh from the issuer only if the daemon's cached session had expired"
+    },
+    {
+      "scenario": "creds-direct",
+      "n": 50,
+      "median_ms": 9.64,
+      "p95_ms": 13.87,
+      "min_ms": 7.85,
+      "max_ms": 21.57
+    },
+    {
+      "scenario": "creds-burst-20-parallel",
+      "n": 20,
+      "median_ms": 18.74,
+      "p95_ms": 34.19,
+      "min_ms": 10.12,
+      "max_ms": 36.44,
+      "wall_ms": 42.58
+    },
+    {
+      "scenario": "cli-credsd",
+      "n": 50,
+      "median_ms": 254.36,
+      "p95_ms": 261.73,
+      "min_ms": 243.97,
+      "max_ms": 265.52
+    },
+    {
+      "scenario": "sdk-reuse[bench-process]",
+      "n": 50,
+      "median_ms": 0.01,
+      "p95_ms": 0.01,
+      "min_ms": 0.01,
+      "max_ms": 11.78
+    },
+    {
+      "scenario": "sdk-fresh[bench-process]",
+      "n": 10,
+      "median_ms": 11.48,
+      "p95_ms": 14.4,
+      "min_ms": 9.71,
+      "max_ms": 14.4
+    },
+    {
+      "scenario": "sdk-reuse[bench-credsd]",
+      "n": 50,
+      "median_ms": 0.01,
+      "p95_ms": 0.01,
+      "min_ms": 0.01,
+      "max_ms": 10.48
+    },
+    {
+      "scenario": "sdk-fresh[bench-credsd]",
+      "n": 10,
+      "median_ms": 13.28,
+      "p95_ms": 14.01,
+      "min_ms": 12.83,
+      "max_ms": 14.01
+    }
+  ],
+  "credsd_overhead_ms": {
+    "vs_simplest_credential_process": 0.51,
+    "vs_keys_in_environment": 8.18
+  }
+}
